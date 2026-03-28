@@ -1,0 +1,45 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ApiGateway
+  
+  cloud:
+    gateway:
+      routes:
+      - id: USERSERVICE
+        uri: lb://USERSERVICE
+        predicates:
+        - Path=/api/user/**,/auth/**
+        
+      - id: HOTELSERVICE
+        uri: lb://HOTELSERVICE
+        predicates:
+        - Path=/api/hotel/** ,/api/staffs/**
+#        - Path=/ means all urls access
+        
+      - id: RATINGSERVICE
+        uri: lb://RATINGSERVICE
+        predicates:
+        - Path=/api/rating/**
+        
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          secret-key: bXlzZWNyZXRrZXlteXNlY3JldGtleW15c2VjcmV0a2V5
+#          jws-algorithms: HS256
+          
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+      
+jwt.secret: bXlzZWNyZXRrZXlteXNlY3JldGtleW15c2VjcmV0a2V5
+    

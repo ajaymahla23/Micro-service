@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: ConfigServer
+    
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/ajaymahla23/Micro-service
+          clone-on-start: true
+    
+server:
+  port: 8085
+  
